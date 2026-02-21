@@ -1,0 +1,49 @@
+CREATE DATABASE fleet_db;
+USE fleet_db;
+
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) UNIQUE,
+    password VARCHAR(255),
+    role VARCHAR(50)
+);
+
+INSERT INTO users (username, password, role)
+VALUES ('admin', 'admin123', 'admin'),
+       ('user1', 'user123', 'user');
+
+CREATE TABLE vehicles (
+    vehicle_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    model VARCHAR(100),
+    license_plate VARCHAR(50) UNIQUE,
+    max_capacity INT,
+    odometer INT,
+    status VARCHAR(50) DEFAULT 'Available'
+);
+
+CREATE TABLE drivers (
+    driver_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    license_expiry DATE,
+    status VARCHAR(50) DEFAULT 'On Duty'
+);
+
+CREATE TABLE trips (
+    trip_id INT AUTO_INCREMENT PRIMARY KEY,
+    vehicle_id INT,
+    driver_id INT,
+    cargo_weight INT,
+    status VARCHAR(50) DEFAULT 'Dispatched',
+    FOREIGN KEY (vehicle_id) REFERENCES vehicles(vehicle_id),
+    FOREIGN KEY (driver_id) REFERENCES drivers(driver_id)
+);
+
+CREATE TABLE maintenance_logs (
+    maintenance_id INT AUTO_INCREMENT PRIMARY KEY,
+    vehicle_id INT,
+    service_type VARCHAR(100),
+    cost DECIMAL(10,2),
+    date DATE,
+    FOREIGN KEY (vehicle_id) REFERENCES vehicles(vehicle_id)
+);

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Trip</title>
+</head>
+<body>
+
+<h2>Create Trip</h2>
+
+<form method="POST">
+
+Vehicle:
+<select name="vehicle_id">
+{% for v in vehicles %}
+<option value="{{ v[0] }}">{{ v[1] }}</option>
+{% endfor %}
+</select><br><br>
+
+Driver:
+<select name="driver_id">
+{% for d in drivers %}
+<option value="{{ d[0] }}">{{ d[1] }}</option>
+{% endfor %}
+</select><br><br>
+
+Cargo Weight: <input name="cargo_weight"><br><br>
+
+<button type="submit">Dispatch</button>
+</form>
+
+</body>
+</html>

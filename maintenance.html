@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Maintenance</title>
+</head>
+<body>
+
+<h2>Maintenance Log</h2>
+
+<form method="POST">
+
+Vehicle:
+<select name="vehicle_id">
+{% for v in vehicles %}
+<option value="{{ v[0] }}">{{ v[1] }}</option>
+{% endfor %}
+</select><br><br>
+
+Service Type: <input name="service_type"><br><br>
+Cost: <input name="cost"><br><br>
+Date: <input type="date" name="date"><br><br>
+
+<button type="submit">Save</button>
+</form>
+
+</body>
+</html>
